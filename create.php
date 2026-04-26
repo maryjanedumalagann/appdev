@@ -8,12 +8,28 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $sql = "INSERT INTO students (name, email, course) VALUES (:name, :email, :course)";
     $stmt = $pdo->prepare($sql);
-    
-    if ($stmt->execute(['name' => $name, 'email' => $email, 'course' => $course])) {
-        echo "Student added successfully!";
+
+    if ($stmt->execute([
+        'name' => $name,
+        'email' => $email,
+        'course' => $course
+    ])) {
+        header("Location: index.php");
+        exit;
     }
 }
 ?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h2>Add Student</h2>
 
 <form method="POST">
     <input type="text" name="name" placeholder="Full Name" required>
@@ -21,3 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <input type="text" name="course" placeholder="Course" required>
     <button type="submit">Add Student</button>
 </form>
+
+<p><a href="index.php">← Back</a></p>
+
+</body>
+</html>
